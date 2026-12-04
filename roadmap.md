@@ -1,5 +1,9 @@
 # Independent hosting
 
+## Gallery originals and review count
+- [x] Replace the three eyebrow photos with crops from the supplied originals, keeping the eyebrow/eye framing and local static assets.
+- [x] Update the Google review count to 28 and verify the homepage and all three photos in the mobile gallery viewer; 12 relevant tests pass.
+
 ## Requested image and catalog update
 - [x] Replace header logo and hero photo, preserve footer logo and favicon.
 - [x] Remove location outside explicit hero/footer contact information.

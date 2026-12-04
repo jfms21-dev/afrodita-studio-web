@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     seo(
       "Afrodita Studio — Manicura rusa y pedicura en Móstoles",
-      "Afrodita Studio, en C. de la Concordia 1, Móstoles. Manicura rusa, uñas con diseños y pedicura spa. 5,0★ con 27 reseñas en Google.",
+      "Afrodita Studio, en C. de la Concordia 1, Móstoles. Manicura rusa, uñas con diseños y pedicura spa. 5,0★ con 28 reseñas en Google.",
     ),
   component: Index,
 });
@@ -26,7 +26,7 @@ function Index() {
           </div>
           <a className="hero-rating" href={MAPS_URL} target="_blank" rel="noopener">
             <span className="stars">★★★★★</span>
-            <span><strong>5,0</strong> · 27 reseñas en Google</span>
+            <span><strong>5,0</strong> · 28 reseñas en Google</span>
           </a>
         </div>
         <div className="hero-img"><img src="/afrodita-studio-hero.webp" alt="Salón de Afrodita Studio con sillones rosas y lámpara de flores suspendida" loading="eager" fetchPriority="high" /></div>
@@ -75,7 +75,7 @@ function Index() {
         <div className="section-head">
           <span className="eyebrow">Reseñas Google</span>
           <h2>Lo que dicen <em>nuestras clientas</em></h2>
-          <p>5,0 de 5 estrellas · 27 reseñas</p>
+          <p>5,0 de 5 estrellas · 28 reseñas</p>
         </div>
         <div className="review-grid">
           <div className="review-card"><div className="stars">★★★★★</div><p>"Por fin un sitio de uñas donde cuidan cada detalle. Desde que entras el trato es increíble y se nota muchísimo el mimo y la profesionalidad. Me han dejado las uñas preciosas."</p><cite>Mar C.</cite></div>
