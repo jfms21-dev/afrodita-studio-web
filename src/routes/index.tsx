@@ -29,7 +29,7 @@ function Index() {
             <span><strong>5,0</strong> · 27 reseñas en Google</span>
           </a>
         </div>
-        <div className="hero-img"><img src="/salon-hero.jpg" alt="Salón de Afrodita Studio con flores rosas suspendidas" /></div>
+        <div className="hero-img"><img src="/afrodita-studio-hero.webp" alt="Salón de Afrodita Studio con sillones rosas y lámpara de flores suspendida" loading="eager" fetchPriority="high" /></div>
       </section>
 
       <section className="trust">

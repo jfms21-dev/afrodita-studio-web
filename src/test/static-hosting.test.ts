@@ -24,4 +24,18 @@ describe("Independent corporate hosting", () => {
     expect(pkg.dependencies["@fontsource/cormorant-upright"]).toBeDefined();
     expect(read("src/routes/__root.tsx")).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com/);
   });
+
+  it("loads the hero photograph eagerly with a full-width cover crop", () => {
+    expect(existsSync(resolve(process.cwd(), "public", "afrodita-studio-hero.webp"))).toBe(true);
+
+    const hero = read("src/routes/index.tsx");
+    expect(hero).toContain('src="/afrodita-studio-hero.webp"');
+    expect(hero).toContain('loading="eager"');
+    expect(hero).toContain('fetchPriority="high"');
+
+    const css = read("src/site.css");
+    expect(css).toMatch(/\.hero-img img\{[^}]*width:100%/);
+    expect(css).toMatch(/\.hero-img img\{[^}]*object-fit:cover/);
+    expect(css).toMatch(/\.hero-img img\{[^}]*object-position:center/);
+  });
 });
