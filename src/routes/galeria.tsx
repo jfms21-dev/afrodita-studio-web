@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, seo } from "@/components/SiteLayout";
-import { GALLERY } from "@/data/gallery";
+import { GALLERY, GALLERY_FILTERS } from "@/data/gallery";
 
 export const Route = createFileRoute("/galeria")({
   head: () => seo("Galería — Afrodita Studio", "Trabajos de manicura, pedicura, pestañas y cejas de Afrodita Studio."),
@@ -9,6 +9,8 @@ export const Route = createFileRoute("/galeria")({
 });
 
 function Galeria() {
+  const [filter, setFilter] = useState<(typeof GALLERY_FILTERS)[number]["id"]>("todas");
+  const photos = filter === "todas" ? GALLERY : GALLERY.filter((p) => p.category === filter);
   const [open, setOpen] = useState<(typeof GALLERY)[number] | null>(null);
 
   useEffect(() => {
@@ -25,8 +27,15 @@ function Galeria() {
           <span className="eyebrow">Galería</span>
           <h2>Nuestros <em>trabajos</em></h2>
         </div>
+        <div className="gallery-filters" role="group" aria-label="Filtrar galería">
+          {GALLERY_FILTERS.map((f) => (
+            <button key={f.id} type="button" className={`tab-btn${filter === f.id ? " active" : ""}`} aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+              {f.label}
+            </button>
+          ))}
+        </div>
         <div className="gallery-full">
-          {GALLERY.map((p) => (
+          {photos.map((p) => (
             <figure key={p.src}>
               <button type="button" onClick={() => setOpen(p)} aria-label={`Ampliar ${p.alt}`}>
                 <img src={p.src} alt={p.alt} loading="lazy" />
