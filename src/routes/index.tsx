@@ -78,9 +78,9 @@ function Index() {
           <p>5,0 de 5 estrellas · 28 reseñas</p>
         </div>
         <div className="review-grid">
-          <div className="review-card"><div className="stars">★★★★★</div><p>"Por fin un sitio de uñas donde cuidan cada detalle. Desde que entras el trato es increíble y se nota muchísimo el mimo y la profesionalidad. Me han dejado las uñas preciosas."</p><cite>Mar C.</cite></div>
-          <div className="review-card"><div className="stars">★★★★★</div><p>"Son estupendas todas, en especial Evel: domina perfectamente la manicura rusa, la pedicura súper bien también. Lo recomiendo 100%."</p><cite>Priscila B.</cite></div>
-          <div className="review-card"><div className="stars">★★★★★</div><p>"Me recomendaron una pedicura spa y siento mis pies como nuevos. Las chicas súper amables, me sentí muy cómoda."</p><cite>Fabiola C.</cite></div>
+          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Un servicio increíble! Me hice el lifting coreano en las pestañas y las manos de Karen son de ángel. Ojalá estuviera más cerca de Madrid para poder ir todas las semanas y dejarme las uñas súper elegantes! Los diseños de Instagram me han dejado boquiabierta de tan lindos."</p><cite>Catarina O.</cite></div>
+          <div className="review-card"><div className="stars">★★★★★</div><p>"Que os puedo decir que sois las mejores, el local una monada, unas grandes profesionales en el arte de manos y pies. Sales relajada y con un estilo y técnica, laminado de cejas y todo lo nuevo con pestañas. Ven a conocerlas y te quedarás encantadísima. Gracias Jessica y Karen."</p><cite>Gemma V.</cite></div>
+          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Estoy encantada con mi manicura! Mis uñas se ven preciosas y todo se hizo con muchísimo cuidado. ¡Gracias! 💅🏻✨"</p><cite>Irmak Y.</cite></div>
         </div>
       </section>
 
