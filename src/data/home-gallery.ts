@@ -8,5 +8,5 @@ export const HOME_GALLERY = [
   { src: "/galeria/manicura-7.jpg", alt: "Manicura con diseño", big: false },
 ];
 
-// Imágenes que ya portan las tarjetas de categoría en la portada y en /servicios.
+// Imágenes que ya portan las tarjetas de categoría en la portada.
 export const CATEGORY_COVERS = ["/manicura-card.jpg", "/pedicura-card.jpg", "/pestanas-volumen.jpg"];

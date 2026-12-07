@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { CATEGORIES, formatPrice, type CategoryId } from "@/data/services";
 import { SiteLayout, WA_URL, MAPS_URL, seo } from "@/components/SiteLayout";
 import { HOME_GALLERY } from "@/data/home-gallery";
 import { useInView } from "@/hooks/use-in-view";
@@ -13,6 +15,23 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const [modal, setModal] = useState<CategoryId | null>(null);
+  useEffect(() => {
+    const fromHash = () => {
+      const h = window.location.hash.replace("#", "");
+      const c = CATEGORIES.find((x) => x.id === h);
+      if (c) { setModal(c.id); document.getElementById("servicios")?.scrollIntoView(); }
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setModal(null);
+    document.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("hashchange", fromHash); document.removeEventListener("keydown", onKey); };
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = modal ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [modal]);
   return (
     <SiteLayout>
       <section className="hero" id="inicio">
@@ -21,7 +40,7 @@ function Index() {
           <h1>Tu espacio, tu cuidado, <em>tu esencia.</em></h1>
           <p>Especialistas en manicura rusa, pedicura spa y estilismo de uñas. Un rincón pensado para desconectar y regalarte el tiempo y el detalle que mereces.</p>
           <div className="hero-ctas">
-            <Link to="/servicios" className="btn-outline">Descubre los servicios</Link>
+            <Link to="/" hash="servicios" className="btn-outline">Descubre los servicios</Link>
             <a href={WA_URL} className="btn-solid" target="_blank" rel="noopener">Pide tu cita →</a>
           </div>
           <a className="hero-rating" href={MAPS_URL} target="_blank" rel="noopener">
@@ -43,44 +62,15 @@ function Index() {
         </div>
       </section>
 
-      <section className="worlds">
+      <section className="worlds" id="servicios">
         <div className="section-head">
           <span className="eyebrow">Lo que ofrecemos</span>
           <h2>Nuestras <em>categorías</em></h2>
         </div>
         <div className="worlds-grid">
-          <Link to="/servicios" hash="manos" className="world-card"><img src="/manicura-card.jpg" alt="Manicura" /><div className="world-text"><h3>Manicura</h3><span className="world-link">Ver servicios →</span></div></Link>
-          <Link to="/servicios" hash="pies" className="world-card"><img src="/pedicura-card.jpg" alt="Pedicura" /><div className="world-text"><h3>Pedicura</h3><span className="world-link">Ver servicios →</span></div></Link>
-          <Link to="/servicios" hash="pestanas" className="world-card"><img src="/pestanas-volumen.jpg" alt="Extensiones de pestañas con volumen" /><div className="world-text"><h3>Extensiones y lifting de pestañas</h3><span className="world-link">Ver servicios →</span></div></Link>
-        </div>
-      </section>
-
-      <section className="gallery-wrap" id="galeria">
-        <div className="section-head">
-          <span className="eyebrow">Nuestros trabajos</span>
-          <h2>Así es <em>Afrodita</em></h2>
-          <p>Te esperamos en la calle de la Concordia, 1, local K, en Móstoles.</p>
-        </div>
-        <div className="gallery">
-          {HOME_GALLERY.map((photo) => (
-            <figure key={photo.src} className={photo.big ? "big" : undefined}>
-              <img src={photo.src} alt={photo.alt} loading="lazy" />
-            </figure>
+          {CATEGORIES.map((c) => (
+            <button type="button" key={c.id} className="world-card" aria-label={`Ver servicios de ${c.title}`} onClick={() => setModal(c.id)}><img src={c.img} alt={c.title} loading="lazy" /><div className="world-text"><h3>{c.title}</h3><span className="world-link">Ver servicios →</span></div></button>
           ))}
-        </div>
-        <div className="gallery-more"><Link to="/galeria" className="world-link">Ver galería →</Link></div>
-      </section>
-
-      <section className="reviews-wrap" id="opiniones">
-        <div className="section-head">
-          <span className="eyebrow">Reseñas Google</span>
-          <h2>Lo que dicen <em>nuestras clientas</em></h2>
-          <p>5,0 de 5 estrellas · 28 reseñas</p>
-        </div>
-        <div className="review-grid">
-          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Un servicio increíble! Me hice el lifting coreano en las pestañas y las manos de Karen son de ángel. Ojalá estuviera más cerca de Madrid para poder ir todas las semanas y dejarme las uñas súper elegantes! Los diseños de Instagram me han dejado boquiabierta de tan lindos."</p><cite>Catarina O.</cite></div>
-          <div className="review-card"><div className="stars">★★★★★</div><p>"Que os puedo decir que sois las mejores, el local una monada, unas grandes profesionales en el arte de manos y pies. Sales relajada y con un estilo y técnica, laminado de cejas y todo lo nuevo con pestañas. Ven a conocerlas y te quedarás encantadísima. Gracias Jessica y Karen."</p><cite>Gemma V.</cite></div>
-          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Estoy encantada con mi manicura! Mis uñas se ven preciosas y todo se hizo con muchísimo cuidado. ¡Gracias! 💅🏻✨"</p><cite>Irmak Y.</cite></div>
         </div>
       </section>
 
@@ -110,6 +100,23 @@ function Index() {
           </div>
         </div>
       </section>
+      {CATEGORIES.map((category) => (
+        <div key={category.id} className={`modal-overlay${modal === category.id ? " open" : ""}`} onClick={(e) => e.target === e.currentTarget && setModal(null)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-labelledby={`title-${category.id}`}>
+            <button type="button" className="modal-close" onClick={() => setModal(null)} aria-label="Cerrar">×</button>
+            <h3 id={`title-${category.id}`}>{category.title}</h3>
+            {category.groups.map((group) => (
+              <div className="svc-group" key={group.title}>
+                <h4>{group.title}</h4>
+                {group.services.map((service) => (
+                  <div className="svc-row" key={service.name}><div><div className="svc-name">{service.name}</div><span className="svc-desc">{service.minutes} min</span></div><div className="svc-price">{formatPrice(service)}</div></div>
+                ))}
+              </div>
+            ))}
+            <a className="modal-cta alt" href={`${WA_URL.split("?")[0]}?text=${encodeURIComponent(`Hola, quiero información sobre ${category.title.toLowerCase()} en Afrodita Studio`)}`} target="_blank" rel="noopener">Pedir cita por WhatsApp</a>
+          </div>
+        </div>
+      ))}
     </SiteLayout>
   );
 }

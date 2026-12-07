@@ -1,7 +1,6 @@
 // Shared by build validation, local preview and deployed-site verification.
 export const pages = [
   { path: "/", file: "index.html", title: "Afrodita Studio — Manicura rusa y pedicura en Móstoles" },
-  { path: "/servicios", file: "servicios/index.html", title: "Servicios — Afrodita Studio Móstoles" },
   { path: "/aviso-legal", file: "aviso-legal/index.html", title: "Aviso Legal — Afrodita Studio" },
   { path: "/politica-privacidad", file: "politica-privacidad/index.html", title: "Política de Privacidad — Afrodita Studio" },
   { path: "/politica-cookies", file: "politica-cookies/index.html", title: "Política de Cookies — Afrodita Studio" },

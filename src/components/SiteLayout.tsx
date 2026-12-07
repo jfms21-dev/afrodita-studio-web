@@ -52,7 +52,7 @@ export function SiteLayout({ children, alwaysScrolled }: { children: ReactNode; 
         <nav id="nav" aria-label="Navegación principal" className={open ? "open" : ""}>
           <ul>
             <li><a href="/#inicio" onClick={close}>Inicio</a></li>
-            <li><Link to="/servicios" onClick={close}>Servicios</Link></li>
+            <li><Link to="/" hash="servicios" onClick={close}>Servicios</Link></li>
             <li><Link to="/galeria" onClick={close}>Galería</Link></li>
             <li><a href="/#opiniones" onClick={close}>Opiniones</a></li>
             <li><a href="/#contacto" onClick={close}>Contacto</a></li>
@@ -71,9 +71,9 @@ export function SiteLayout({ children, alwaysScrolled }: { children: ReactNode; 
           <div>
             <h4>Servicios</h4>
             <ul>
-              <li><Link to="/servicios" hash="manos">Manicura</Link></li>
-              <li><Link to="/servicios" hash="pies">Pedicura</Link></li>
-              <li><Link to="/servicios" hash="pestanas">Extensiones y lifting de pestañas</Link></li>
+              <li><Link to="/" hash="manos">Manicura</Link></li>
+              <li><Link to="/" hash="pies">Pedicura</Link></li>
+              <li><Link to="/" hash="pestanas">Extensiones y lifting de pestañas</Link></li>
             </ul>
           </div>
           <div>
