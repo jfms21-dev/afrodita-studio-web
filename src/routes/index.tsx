@@ -74,6 +74,34 @@ function Index() {
         </div>
       </section>
 
+      <section className="gallery-wrap" id="galeria">
+        <div className="section-head">
+          <span className="eyebrow">Nuestros trabajos</span>
+          <h2>El detalle <em>marca la diferencia</em></h2>
+        </div>
+        <div className="gallery">
+          {HOME_GALLERY.map((photo) => (
+            <figure key={photo.src} className={photo.big ? "big" : undefined}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+        <div className="gallery-more"><Link to="/galeria" className="world-link">Ver galería →</Link></div>
+      </section>
+
+      <section className="reviews-wrap" id="opiniones">
+        <div className="section-head">
+          <span className="eyebrow">Reseñas Google</span>
+          <h2>Lo que dicen <em>nuestras clientas</em></h2>
+          <p>5,0 de 5 estrellas · 28 reseñas</p>
+        </div>
+        <div className="review-grid">
+          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Un servicio increíble! Me hice el lifting coreano en las pestañas y las manos de Karen son de ángel. Ojalá estuviera más cerca de Madrid para poder ir todas las semanas y dejarme las uñas súper elegantes! Los diseños de Instagram me han dejado boquiabierta de tan lindos."</p><cite>Catarina O.</cite></div>
+          <div className="review-card"><div className="stars">★★★★★</div><p>"Que os puedo decir que sois las mejores, el local una monada, unas grandes profesionales en el arte de manos y pies. Sales relajada y con un estilo y técnica, laminado de cejas y todo lo nuevo con pestañas. Ven a conocerlas y te quedarás encantadísima. Gracias Jessica y Karen."</p><cite>Gemma V.</cite></div>
+          <div className="review-card"><div className="stars">★★★★★</div><p>"¡Estoy encantada con mi manicura! Mis uñas se ven preciosas y todo se hizo con muchísimo cuidado. ¡Gracias! 💅🏻✨"</p><cite>Irmak Y.</cite></div>
+        </div>
+      </section>
+
       <section className="cta-section">
         <span className="eyebrow">Reserva</span>
         <h2>¿Te reservamos <em>cita?</em></h2>

@@ -1,5 +1,11 @@
 # Independent hosting
 
+## Landing navigation and restoration
+- [x] Apply the requested hero opacity curve and remove duplicated anchor offsets.
+- [x] Restore the five homepage photos and three real reviews with the 28-review count.
+- [x] Add TikTok alongside Instagram in the footer.
+- [ ] Verify anchor navigation, restored sections and social links on desktop and mobile.
+
 ## Gallery originals and review count
 - [x] Replace the three eyebrow photos with crops from the supplied originals, keeping the eyebrow/eye framing and local static assets.
 - [x] Update the Google review count to 28 and verify the homepage and all three photos in the mobile gallery viewer; 12 relevant tests pass.

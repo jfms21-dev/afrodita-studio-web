@@ -2,6 +2,8 @@
   --cream:#fdf8f8; --paper:#ffffff; --tint:#f7e6e6; --ink:#2e2224; --dark:#2a1e20; --muted:#7d6a6d;
   --red:#c0777f; --red-dark:#9b5b62; --teal:#c0777f; --gold:#f1cfd3; --line:rgba(0,0,0,.1);
   --brand-gradient:linear-gradient(90deg,#2a1e20,#c0777f,#f1cfd3,#c0777f,#2a1e20);
+  --hero-fade:linear-gradient(90deg,var(--cream) 0%,color-mix(in srgb,var(--cream) 85%,transparent) 8%,color-mix(in srgb,var(--cream) 60%,transparent) 17%,color-mix(in srgb,var(--cream) 36%,transparent) 27%,color-mix(in srgb,var(--cream) 14%,transparent) 36%,transparent 44%);
+  --hero-fade-mobile:linear-gradient(0deg,var(--cream) 0%,transparent 25%);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -50,7 +52,7 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left;}
 .stars{color:var(--gold);letter-spacing:2px;}
 .hero-img{position:relative;overflow:hidden;}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;position:absolute;inset:0;}
-.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cream) 0%,rgba(247,241,233,.88) 8%,rgba(247,241,233,.65) 17%,rgba(247,241,233,.35) 27%,rgba(247,241,233,.12) 36%,rgba(247,241,233,0) 44%);}
+.hero-img::after{content:"";position:absolute;inset:0;background:var(--hero-fade);}
 
 /* SECCIONES */
 section{padding:100px 7%;}
@@ -237,7 +239,7 @@ footer a:hover{color:var(--gold);}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;}
   .hero-img{height:clamp(240px,44vh,340px);order:-1;margin-top:82px;}
-  .hero-img::after{background:linear-gradient(0deg,var(--cream) 0%,rgba(247,241,233,0) 25%);}
+  .hero-img::after{background:var(--hero-fade-mobile);}
   .hero-text{padding:30px 6% 60px;}
   .worlds-grid{grid-template-columns:1fr;}
   .world-card{min-height:420px;}
@@ -280,8 +282,9 @@ footer a:hover{color:var(--gold);}
 .lightbox-close{position:absolute;top:16px;right:22px;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;line-height:1}
 
 /* Servicios: secciones visibles bajo la cabecera fija y modal con 4 esquinas redondeadas */
-html{scroll-padding-top:110px;}
-section[id]{scroll-margin-top:110px;}
+/* El espacio superior de cada sección ya deja sus títulos bajo la cabecera. */
+html{scroll-padding-top:0;}
+section[id]{scroll-margin-top:0;}
 .modal{clip-path:inset(0 round 16px);scrollbar-width:thin;scrollbar-color:var(--muted) transparent;}
 .modal::-webkit-scrollbar{width:6px;}
 .modal::-webkit-scrollbar-thumb{background:var(--muted);border-radius:6px;}
